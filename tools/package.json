@@ -1,0 +1,13 @@
+{
+  "name": "@radaruz/tools",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Migratsiya, seed va OSM import skriptlari",
+  "type": "module",
+  "scripts": {
+    "test": "node --test \"test/*.test.mjs\""
+  },
+  "dependencies": {
+    "pg": "^8.13.1"
+  }
+}

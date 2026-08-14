@@ -1,0 +1,43 @@
+node_modules/
+dist/
+build/
+*.tsbuildinfo
+
+.env
+.env.local
+.env.*.local
+
+# OSM keshi va yuklab olingan tayllar — skript orqali qayta olinadi.
+# Diqqat: faqat ILDIZDAGI data/ — oldinda "/" bo'lmasa, bu naqsh
+# apps/mobile/assets/data/ ni ham qamrab oladi va radar bazasi APK'ga tushmay
+# qoladi (EAS build .gitignore ga amal qiladi).
+/data/
+*.osm.pbf
+*.mbtiles
+*.pmtiles
+
+# Ilova assetlari generatsiya qilinadi, LEKIN repoda saqlanadi:
+# ularsiz build bo'sh ilova beradi.
+!apps/mobile/assets/data/
+
+# Docker volume
+.docker-data/
+
+# Log
+*.log
+npm-debug.log*
+
+# OS
+Thumbs.db
+.DS_Store
+
+# Expo
+.expo/
+dist/
+android/
+ios/
+
+# IDE
+.idea/
+.vscode/*
+!.vscode/extensions.json

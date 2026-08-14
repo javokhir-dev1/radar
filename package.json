@@ -1,0 +1,39 @@
+{
+  "name": "radaruz",
+  "version": "0.1.0",
+  "private": true,
+  "description": "RadarUZ — O'zbekiston yo'l nazorat kameralari haqida ogohlantiruvchi ilova",
+  "type": "module",
+  "workspaces": [
+    "apps/*",
+    "packages/*",
+    "services/*",
+    "tools"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "infra:up": "docker compose up -d",
+    "infra:down": "docker compose down",
+    "infra:logs": "docker compose logs -f",
+    "db:migrate": "node tools/db/migrate.mjs",
+    "db:reset": "node tools/db/migrate.mjs --reset",
+    "seed:rooms": "node tools/seed/rooms.mjs",
+    "import:cameras": "node tools/osm/import-cameras.mjs",
+    "import:regions": "node tools/osm/import-regions.mjs",
+    "import:official": "node tools/official/import-cameras.mjs",
+    "merge:sources": "node tools/merge-sources.mjs",
+    "bootstrap": "npm run db:migrate && npm run seed:rooms && npm run import:regions && npm run import:official && npm run import:cameras && npm run merge:sources",
+    "export:cameras": "node tools/export/cameras-json.mjs",
+    "export:rooms": "node tools/export/rooms-json.mjs",
+    "export:all": "npm run export:cameras && npm run export:rooms",
+    "simulate": "node tools/simulate/drive.mjs",
+    "mobile": "npm run start --workspace mobile",
+    "mobile:android": "npm run android --workspace mobile",
+    "mobile:typecheck": "npm run typecheck --workspace mobile",
+    "mobile:check": "npm run prebuild:check --workspace mobile",
+    "api:dev": "npm run dev --workspace @radaruz/api",
+    "test": "npm run test --workspaces --if-present"
+  }
+}
